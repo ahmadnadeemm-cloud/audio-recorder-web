@@ -28,6 +28,12 @@ export default function RecordPage() {
   const chunksRef = useRef<BlobPart[]>([]);
 
   useEffect(() => {
+    if (!localStorage.getItem("token")) {
+      router.push("/login");
+    }
+  }, [router]);
+
+  useEffect(() => {
     return () => {
       if (audioUrl) URL.revokeObjectURL(audioUrl);
       if (streamRef.current) streamRef.current.getTracks().forEach((t) => t.stop());
@@ -88,7 +94,7 @@ export default function RecordPage() {
     const token = localStorage.getItem("token");
 
     try {
-      await fetch(`${API_URL}/auth/logout`, {
+      await fetch(`${API_URL}/api/auth/logout`, {
         method: "POST",
         headers: token ? { Authorization: `Bearer ${token}` } : undefined,
         credentials: "include",
@@ -126,7 +132,7 @@ export default function RecordPage() {
       form.append("title", title || "My recording");
       form.append("audio", file);
 
-      const res = await fetch(`${API_URL}/recordings`, {
+      const res = await fetch(`${API_URL}/api/recordings`, {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },
         credentials: "include",

@@ -1,9 +1,9 @@
-const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:3002/api";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3002";
 
 export { API_URL };
 
 export async function postJSON(path: string, body: any) {
-  const url = `${API_URL}${path}`;
+  const url = `${API_URL}/api${path}`;
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

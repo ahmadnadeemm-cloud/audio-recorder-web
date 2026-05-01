@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { GoogleLogin } from "@react-oauth/google";
-import { postJSON } from "../../lib/api";
+import { postJSON, API_URL } from "../../lib/api";
 import { isValidEmail, passwordStrength } from "../../lib/validation";
 import { AuthCard } from "../../components/AuthCard";
 import { InputField } from "../../components/InputField";
@@ -42,20 +41,8 @@ export default function LoginPage() {
     }
   };
 
-  const handleGoogleSuccess = async (credentialResponse: any) => {
-    try {
-      const data = await postJSON("/auth/google", { idToken: credentialResponse.credential });
-      localStorage.setItem("token", data.access_token);
-      router.push("/record");
-    } catch (err: any) {
-      setMsg(err.message || "Google login failed.");
-      setMessageType("error");
-    }
-  };
-
-  const handleGoogleError = () => {
-    setMsg("Google login failed.");
-    setMessageType("error");
+  const handleGoogleLogin = () => {
+    window.location.href = `${API_URL}/api/auth/google`;
   };
 
   return (
@@ -113,14 +100,13 @@ export default function LoginPage() {
           </div>
 
           <div className="mt-6 flex justify-center">
-            <GoogleLogin
-              onSuccess={handleGoogleSuccess}
-              onError={handleGoogleError}
-              type="standard"
-              theme="outline"
-              size="large"
-              text="continue_with"
-            />
+            <Button
+              variant="secondary"
+              onClick={handleGoogleLogin}
+              fullWidth
+            >
+              Continue with Google
+            </Button>
           </div>
         </div>
 

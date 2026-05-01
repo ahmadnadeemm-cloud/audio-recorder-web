@@ -38,7 +38,7 @@ export default function DashboardPage() {
     }
 
     try {
-      const res = await fetch(`${API_URL}/recordings`, {
+      const res = await fetch(`${API_URL}/api/recordings`, {
         headers: { Authorization: `Bearer ${token}` },
         credentials: "include",
       });
